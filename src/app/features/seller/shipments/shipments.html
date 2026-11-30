@@ -1,0 +1,163 @@
+<div class="seller-layout">
+  <app-seller-sidebar />
+
+  <main class="main-content">
+    <div class="page-content">
+      <header class="page-header">
+        <div>
+          <p class="page-eyebrow">MANAGEMENT</p>
+          <h1>Shipments</h1>
+          <p class="page-description">ติดตามสถานะและเลขพัสดุของคำสั่งซื้อ</p>
+        </div>
+        <button
+          class="refresh-button"
+          type="button"
+          [disabled]="loading"
+          (click)="loadShipments()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 7v5h-5"></path>
+            <path d="M4 17v-5h5"></path>
+            <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"></path>
+          </svg>
+          รีเฟรช
+        </button>
+      </header>
+
+      <section class="summary-card">
+        <span class="summary-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 7 9-4 9 4-9 4-9-4Z"></path>
+            <path d="M3 7v10l9 4 9-4V7M12 11v10"></path>
+          </svg>
+        </span>
+        <div>
+          <span>รายการจัดส่งทั้งหมด</span>
+          <strong>{{ shipments.length }}</strong>
+        </div>
+      </section>
+
+      <section class="shipment-create-card">
+        <div class="section-heading">
+          <div>
+            <h2>เพิ่มรายการจัดส่ง</h2>
+            <p>เลือกคำสั่งซื้อ แล้วระบุบริษัทขนส่งและเลขพัสดุ</p>
+          </div>
+        </div>
+
+        @if (availableOrders.length) {
+          <form class="shipment-form" (ngSubmit)="createShipment()">
+            <label>
+              <span>คำสั่งซื้อ</span>
+              <select
+                name="orderId"
+                [(ngModel)]="newShipment.orderId"
+                required
+                [disabled]="saving || loading"
+              >
+                @for (order of availableOrders; track order.id) {
+                  <option [value]="order.id">
+                    {{ order.orderNumber }} — {{ order.recipientName }}
+                  </option>
+                }
+              </select>
+            </label>
+
+            <label>
+              <span>บริษัทขนส่ง</span>
+              <input
+                name="carrier"
+                [(ngModel)]="newShipment.carrier"
+                required
+                maxlength="100"
+                placeholder="เช่น Flash Express"
+                [disabled]="saving"
+              />
+            </label>
+
+            <label>
+              <span>เลขพัสดุ</span>
+              <input
+                name="trackingNumber"
+                [(ngModel)]="newShipment.trackingNumber"
+                required
+                maxlength="150"
+                placeholder="กรอกเลขพัสดุ"
+                [disabled]="saving"
+              />
+            </label>
+
+            <button
+              class="primary-button"
+              type="submit"
+              [disabled]="saving || loading || !newShipment.orderId"
+            >
+              {{ saving ? 'กำลังบันทึก...' : 'เพิ่มรายการจัดส่ง' }}
+            </button>
+          </form>
+        } @else if (!loading) {
+          <p class="form-empty-state">
+            ไม่มีคำสั่งซื้อที่ยังไม่ได้ผูกกับรายการจัดส่ง
+          </p>
+        }
+      </section>
+
+      @if (successMessage) {
+        <div class="success-message" role="status">{{ successMessage }}</div>
+      }
+
+      @if (errorMessage) {
+        <div class="error-message" role="alert">{{ errorMessage }}</div>
+      }
+
+      <section class="shipment-card">
+        @if (loading) {
+          <p class="empty-state">กำลังโหลดข้อมูลการจัดส่ง...</p>
+        } @else if (shipments.length) {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>คำสั่งซื้อ</th>
+                  <th>ผู้รับและข้อมูลลูกค้า</th>
+                  <th>บริษัทขนส่ง</th>
+                  <th>เลขพัสดุ</th>
+                  <th>สถานะ</th>
+                  <th>วันที่จัดส่ง</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (shipment of shipments; track shipment.id) {
+                  <tr>
+                    <td class="order-number">{{ shipment.order.orderNumber }}</td>
+                    <td class="recipient-cell">
+                      <strong>{{ shipment.order.recipientName }}</strong>
+                      <small>โทร: {{ shipment.order.recipientPhone }}</small>
+                      <small>อีเมล: {{ shipment.order.customer?.email || '—' }}</small>
+                      <small
+                        class="recipient-address"
+                        [attr.title]="shipment.order.customer?.address || shipment.order.shippingAddress"
+                      >
+                        ที่อยู่: {{ shipment.order.customer?.address || shipment.order.shippingAddress }}
+                      </small>
+                    </td>
+                    <td>{{ shipment.carrier }}</td>
+                    <td class="tracking-number">{{ shipment.trackingNumber }}</td>
+                    <td>
+                      <span [class]="'status ' + getStatusClass(shipment.status)">
+                        {{ formatStatus(shipment.status) }}
+                      </span>
+                    </td>
+                    <td>{{ shipment.shippedAt ? (shipment.shippedAt | date: 'mediumDate') : '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="empty-state">ยังไม่มีรายการจัดส่ง</p>
+        }
+      </section>
+    </div>
+  </main>
+</div>

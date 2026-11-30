@@ -1,0 +1,126 @@
+<div class="seller-layout">
+  <app-seller-sidebar />
+
+  <main class="main-content">
+    <div class="page-content">
+      <header class="page-header">
+        <div>
+          <p class="page-eyebrow">MANAGEMENT</p>
+          <h1>Customers</h1>
+          <p class="page-description">จัดการข้อมูลลูกค้าของร้านค้า</p>
+        </div>
+        <div class="customer-count">
+          <span>ลูกค้าทั้งหมด</span>
+          <strong>{{ customers.length }}</strong>
+        </div>
+      </header>
+
+      @if (errorMessage) {
+        <div class="message error-message" role="alert">{{ errorMessage }}</div>
+      }
+      @if (successMessage) {
+        <div class="message success-message" role="status">{{ successMessage }}</div>
+      }
+
+      <section class="panel add-customer">
+        <div class="section-heading">
+          <div>
+            <h2>เพิ่มลูกค้า</h2>
+            <p>กรอกชื่อและข้อมูลติดต่อของลูกค้า</p>
+          </div>
+        </div>
+
+        <form (ngSubmit)="createCustomer()">
+          <div class="form-grid">
+            <label>
+              <span>ชื่อลูกค้า *</span>
+              <input
+                name="name"
+                [(ngModel)]="newCustomer.name"
+                required
+                maxlength="150"
+                placeholder="ชื่อ-นามสกุล"
+              />
+            </label>
+            <label>
+              <span>เบอร์โทรศัพท์</span>
+              <input
+                name="phone"
+                [(ngModel)]="newCustomer.phone"
+                maxlength="30"
+                placeholder="08x-xxx-xxxx"
+              />
+            </label>
+            <label>
+              <span>อีเมล</span>
+              <input
+                name="email"
+                [(ngModel)]="newCustomer.email"
+                type="email"
+                placeholder="name@gmail.com"
+              />
+            </label>
+            <label>
+              <span>ที่อยู่</span>
+              <input
+                name="address"
+                [(ngModel)]="newCustomer.address"
+                placeholder="ที่อยู่สำหรับจัดส่ง"
+              />
+            </label>
+          </div>
+          <button class="primary-button" type="submit" [disabled]="saving || !shopId">
+            {{ saving ? 'กำลังบันทึก...' : 'เพิ่มลูกค้า' }}
+          </button>
+        </form>
+      </section>
+
+      <section class="panel customer-list">
+        <div class="section-heading list-heading">
+          <div>
+            <h2>รายชื่อลูกค้า</h2>
+            <p>ค้นหาจากชื่อ เบอร์โทร หรืออีเมล</p>
+          </div>
+          <input
+            class="search-input"
+            type="search"
+            aria-label="ค้นหาลูกค้า"
+            placeholder="ค้นหาลูกค้า..."
+            [(ngModel)]="searchTerm"
+          />
+        </div>
+
+        @if (loading) {
+          <p class="empty-state">กำลังโหลดข้อมูลลูกค้า...</p>
+        } @else if (filteredCustomers.length) {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อลูกค้า</th>
+                  <th>เบอร์โทรศัพท์</th>
+                  <th>อีเมล</th>
+                  <th>ที่อยู่</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (customer of filteredCustomers; track customer.id) {
+                  <tr>
+                    <td class="customer-name">{{ customer.name }}</td>
+                    <td>{{ customer.phone || '—' }}</td>
+                    <td>{{ customer.email || '—' }}</td>
+                    <td>{{ customer.address || '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="empty-state">
+            {{ searchTerm ? 'ไม่พบลูกค้าที่ตรงกับคำค้นหา' : 'ยังไม่มีข้อมูลลูกค้า' }}
+          </p>
+        }
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,1 +1,543 @@
-/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans Thai", sans-serif;
+  background: #ffffff;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  background: #0c1422;
+}
+
+html[data-theme='dark'] body,
+html[data-theme='dark'] :is(.seller-layout, .dashboard-layout) {
+  color: #e3eaf5;
+  background: #0c1422;
+}
+
+html[data-theme='dark']
+  :is(
+    .sidebar,
+    .help-card,
+    .stat-card,
+    .content-card,
+    .summary-card,
+    .customer-count,
+    .panel,
+    .shipment-create-card,
+    .shipment-card,
+    .settings-card,
+    .create-card,
+    .orders-table-card,
+    .loading-state
+  ) {
+  color: #d7e0ed;
+  border-color: #29374d;
+  background: #141f31;
+}
+
+html[data-theme='dark'] :is(.top-header, .table-heading) {
+  border-color: #29374d;
+  background: #111b2b;
+}
+
+html[data-theme='dark']
+  :is(
+    .brand-name,
+    .brand-text h2,
+    .page-header h1,
+    .orders-header h1,
+    .welcome-section h1,
+    .section-heading h2,
+    .card-header h3,
+    .table-heading h3,
+    .customer-name,
+    .stat-card h2,
+    .summary-card strong,
+    .customer-count strong,
+    .sidebar-user-info strong,
+    .user-info strong,
+    .recent-order-main strong,
+    .order-total
+  ) {
+  color: #e7edf7;
+}
+
+html[data-theme='dark']
+  :is(
+    .page-description,
+    .welcome-description,
+    .welcome-date,
+    .welcome-date strong,
+    .welcome-date span,
+    .section-heading p,
+    .sidebar-label,
+    .brand-tagline,
+    .help-card p,
+    .sidebar-user-info span,
+    .user-info span,
+    .stat-label,
+    .stat-note,
+    .stat-period,
+    .recent-order-customer,
+    .customer-cell span,
+    .empty-state,
+    .form-empty-state,
+    .permission-note,
+    .empty-shop p,
+    .detail-row,
+    .account-details,
+    .breadcrumb
+  ) {
+  color: #a7b5c9;
+}
+
+html[data-theme='dark'] .sidebar-divider {
+  background: #29374d;
+}
+
+html[data-theme='dark'] :is(.recent-order-row, .detail-row) {
+  border-color: #29374d;
+}
+
+html[data-theme='dark'] .nav-item {
+  color: #a3b0c3;
+}
+
+html[data-theme='dark'] .nav-item:hover,
+html[data-theme='dark'] .theme-toggle:hover {
+  color: #a9c8ff;
+  background: #1b2a40;
+}
+
+html[data-theme='dark'] .nav-item.active {
+  color: #a9c8ff;
+  background: #1d3150;
+}
+
+html[data-theme='dark'] .help-card {
+  border-color: #29374d;
+  background: #101a2a;
+}
+
+html[data-theme='dark'] label {
+  color: #b6c3d6;
+}
+
+html[data-theme='dark'] :is(input, textarea, select, .search-box) {
+  color: #e3eaf5;
+  border-color: #34445c;
+  background: #0f1929;
+}
+
+html[data-theme='dark'] .seller-layout .shipment-form input,
+html[data-theme='dark'] .seller-layout .shipment-form select {
+  color: #e3eaf5;
+  border-color: #34445c;
+  background: #0f1929;
+}
+
+html[data-theme='dark'] .seller-layout .shipment-form label span {
+  color: #a7b5c9;
+}
+
+html[data-theme='dark'] :is(input, textarea, select)::placeholder {
+  color: #8291a7;
+}
+
+html[data-theme='dark'] :is(input, textarea, select):disabled {
+  color: #9aa8bc;
+  background: #1a2638;
+}
+
+html[data-theme='dark'] :is(.refresh-button, .filter-group button) {
+  color: #b6c2d3;
+  border-color: #34445c;
+  background: #172338;
+}
+
+html[data-theme='dark'] .filter-group button.active {
+  color: #ffffff;
+  border-color: #2869e8;
+  background: #2869e8;
+}
+
+html[data-theme='dark'] :is(.table-wrap, .table-scroll) {
+  background: #141f31;
+}
+
+html[data-theme='dark'] :is(th, .table-scroll th) {
+  color: #aebbd0;
+  border-color: #29374d;
+  background: #19263a;
+}
+
+html[data-theme='dark'] :is(td, .table-scroll td) {
+  color: #c2cede;
+  border-color: #29374d;
+}
+
+html[data-theme='dark'] tbody tr:hover {
+  background: #19263a;
+}
+
+html[data-theme='dark']
+  :is(.result-count, .item-count, .summary-icon, .stat-icon, .empty-icon) {
+  color: #a9c8ff;
+  background: #1b2d49;
+}
+
+html[data-theme='dark'] .welcome-date {
+  color: #c2cede;
+  border-color: #29374d;
+  background: #141f31;
+}
+
+html[data-theme='dark'] :is(.date-icon, .stat-icon.blue) {
+  color: #a9c8ff;
+  background: #1b2d49;
+}
+
+html[data-theme='dark'] .stat-icon.purple {
+  color: #c5a9ff;
+  background: #2c2347;
+}
+
+html[data-theme='dark'] .stat-icon.orange {
+  color: #f0bf80;
+  background: #3a2c20;
+}
+
+html[data-theme='dark'] .stat-icon.green {
+  color: #8de0b5;
+  background: #17362e;
+}
+
+html[data-theme='dark'] .account-profile {
+  background: #101a2a;
+}
+
+html[data-theme='dark'] .filter-group button:not(.active) {
+  color: #b6c2d3;
+  border-color: #34445c;
+  background: #172338;
+}
+
+html[data-theme='dark'] .orders-table-card .table-scroll thead {
+  background: #19263a;
+}
+
+html[data-theme='dark'] .orders-table-card .table-scroll thead th {
+  color: #aebbd0;
+  border-color: #29374d;
+  background: #19263a;
+}
+
+html[data-theme='dark'] .form-actions .cancel-button {
+  color: #b6c2d3;
+  border-color: #34445c;
+  background: #172338;
+}
+
+html[data-theme='dark'] :is(.status, .status-badge, .payment-badge) {
+  color: #c4d0e0;
+  background: #26344a;
+}
+
+html[data-theme='dark'] :is(.status-badge.default, .payment-badge.default) {
+  color: #c4d0e0;
+  background: #26344a;
+}
+
+html[data-theme='dark'] :is(.status.in-transit, .status.out-for-delivery, .status.picked-up, .status-badge.confirmed, .status-badge.shipped, .payment-badge.pending) {
+  color: #a9c8ff;
+  background: #1b3150;
+}
+
+html[data-theme='dark'] :is(.status.delivered, .status-badge.delivered, .payment-badge.paid, .success-message, .account-status) {
+  color: #8de0b5;
+  background: #17362e;
+}
+
+html[data-theme='dark'] :is(.status-badge.processing, .payment-badge.refunded) {
+  color: #c5a9ff;
+  background: #2c2347;
+}
+
+html[data-theme='dark'] :is(.status.failed, .status.returned, .status-badge.cancelled, .error-message) {
+  color: #ffaaaa;
+  border-color: #57303b;
+  background: #351f2a;
+}
+
+html[data-theme='dark'] :is(.status-badge.pending, .payment-badge.unpaid, .permission-note) {
+  color: #f0cf83;
+  background: #382f20;
+}
+
+html[data-theme='dark'] .loading-spinner {
+  border-color: #29374d;
+  border-top-color: #6ea2ff;
+}
+
+html[data-theme='dark'] :is(.logout-icon, .logout-button) {
+  color: #9eabc0;
+}
+
+html[data-theme='dark'] :is(.logout-icon, .logout-button):hover {
+  color: #ffaaaa;
+  background: #351f2a;
+}
+
+html[data-theme='dark']
+  :is(.seller-layout, .dashboard-layout)
+  :is(
+    .page-header h1,
+    .orders-header h1,
+    .welcome-section h1,
+    .section-heading h2,
+    .card-header h3,
+    .table-heading h3,
+    .stat-card h2,
+    .brand-name,
+    .brand-text h2,
+    .help-card h4,
+    .customer-name,
+    .recipient-cell strong,
+    .customer-cell strong,
+    .summary-card strong,
+    .summary-card h2,
+    .customer-count strong,
+    .recent-order-main strong,
+    .recent-order-number,
+    .recent-order-total,
+    .account-profile h4,
+    .breadcrumb strong,
+    .detail-row strong,
+    .order-total,
+    .sidebar-user-info strong,
+    .user-info strong
+  ) {
+  color: #f5f0e4 !important;
+}
+
+html[data-theme='dark'] .dashboard-layout .welcome-section h1 span {
+  color: #a9c8ff !important;
+}
+
+html[data-theme='dark'] .dashboard-layout .welcome-date strong {
+  color: #f5f0e4 !important;
+}
+
+html[data-theme='dark'] .dashboard-layout .welcome-date span {
+  color: #c5cfdd !important;
+}
+
+html[data-theme='dark']
+  :is(.seller-layout, .dashboard-layout)
+  :is(
+    .page-description,
+    .welcome-description,
+    .welcome-date,
+    .section-heading p,
+    .card-header p,
+    .table-heading p,
+    .sidebar-label,
+    .brand-tagline,
+    .sidebar-user-info span,
+    .user-info span,
+    .stat-label,
+    .stat-note,
+    .recent-order-customer,
+    .recent-order-status,
+    .customer-cell span,
+    .breadcrumb,
+    .customer-count span,
+    .account-profile p,
+    .detail-row span,
+    .help-card p,
+    .summary-card > div > span,
+    .form-grid label,
+    .recipient-cell small,
+    .date-cell,
+    .empty-state,
+    .form-empty-state,
+    .detail-row,
+    .account-type,
+    .result-count
+  ) {
+  color: #c5cfdd !important;
+}
+
+html[data-theme='dark'] .page-eyebrow,
+html[data-theme='dark'] .help-card > span {
+  color: #a9c8ff !important;
+}
+
+html[data-theme='dark'] .orders-page td {
+  color: #c5cfdd !important;
+}
+
+html[data-theme='dark'] .orders-page .date-cell {
+  color: #c5cfdd !important;
+}
+
+html[data-theme='dark'] .shipment-form label span {
+  color: #c5cfdd !important;
+}
+
+html[data-theme='dark']
+  :is(.seller-layout, .dashboard-layout)
+  :is(
+    .brand-tagline,
+    .sidebar-label,
+    .help-card p,
+    .help-card > span,
+    .sidebar-user-info span,
+    .user-info span,
+    .sidebar-user-info strong,
+    .user-info strong,
+    .page-eyebrow,
+    .brand-text p,
+    .stat-period,
+    .stat-note,
+    .account-type,
+    .user-id,
+    .recent-order-number,
+    .recent-order-total,
+    .recent-order-customer,
+    .recent-order-status,
+    .order-number,
+    .customer-cell span,
+    .customer-cell strong,
+    .date-cell,
+    .order-total,
+    .detail-row,
+    .detail-row strong,
+    .detail-row span,
+    .account-profile p,
+    .header-status,
+    .breadcrumb,
+    .empty-state,
+    .form-grid label,
+    .table-heading p,
+    .card-header p,
+    .welcome-date strong,
+    .welcome-date span,
+    .result-count,
+    .item-count,
+    .filter-group button,
+    .orders-table-card th,
+    .orders-table-card td,
+    .table-wrap th,
+    .table-scroll th,
+    .status,
+    .status-badge,
+    .payment-badge,
+    .customer-count span,
+    .summary-card > div > span,
+    .form-grid label,
+    .shipment-form label span
+  ),
+html:not([data-theme='dark'])
+  :is(.seller-layout, .dashboard-layout)
+  :is(
+    .brand-tagline,
+    .sidebar-label,
+    .help-card p,
+    .help-card > span,
+    .sidebar-user-info span,
+    .user-info span,
+    .sidebar-user-info strong,
+    .user-info strong,
+    .page-eyebrow,
+    .brand-text p,
+    .stat-period,
+    .stat-note,
+    .account-type,
+    .user-id,
+    .recent-order-number,
+    .recent-order-total,
+    .recent-order-customer,
+    .recent-order-status,
+    .order-number,
+    .customer-cell span,
+    .customer-cell strong,
+    .date-cell,
+    .order-total,
+    .detail-row,
+    .detail-row strong,
+    .detail-row span,
+    .account-profile p,
+    .header-status,
+    .breadcrumb,
+    .empty-state,
+    .form-grid label,
+    .table-heading p,
+    .card-header p,
+    .welcome-date strong,
+    .welcome-date span,
+    .result-count,
+    .item-count,
+    .filter-group button,
+    .orders-table-card th,
+    .orders-table-card td,
+    .table-wrap th,
+    .table-scroll th,
+    .status,
+    .status-badge,
+    .payment-badge,
+    .customer-count span,
+    .summary-card > div > span,
+    .form-grid label,
+    .shipment-form label span
+  ) {
+  font-size: 12px !important;
+}
+
+html[data-theme='dark']
+  :is(.page-description, .welcome-description, .section-heading p),
+html:not([data-theme='dark'])
+  :is(.page-description, .welcome-description, .section-heading p) {
+  font-size: 13px !important;
+}
+
+html[data-theme='dark']
+  :is(.table-heading p, .card-header p, .account-profile p, .detail-row span) {
+  color: #c5cfdd !important;
+}
+
+html[data-theme='dark'] .dashboard-layout .banner-text p {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme='dark'] .dashboard-layout .banner-text p,
+html:not([data-theme='dark']) .dashboard-layout .banner-text p {
+  font-size: 12px !important;
+}
+
+html[data-theme='dark'] .recent-order-number,
+html[data-theme='dark'] .order-number {
+  color: #a9c8ff !important;
+}
+
+html[data-theme='dark'] :is(.brand-tagline, .stat-period, .status-badge, .payment-badge),
+html:not([data-theme='dark']) :is(.brand-tagline, .stat-period, .status-badge, .payment-badge) {
+  font-size: 11px !important;
+}
+
+html[data-theme='dark']
+  :is(.sidebar-label, .page-eyebrow, .stat-label, .form-grid label),
+html:not([data-theme='dark'])
+  :is(.sidebar-label, .page-eyebrow, .stat-label, .form-grid label) {
+  font-size: 12px !important;
+}

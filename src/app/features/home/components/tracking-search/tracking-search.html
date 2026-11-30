@@ -1,0 +1,50 @@
+
+<section class="tracking-section" id="tracking">
+  <div class="tracking-container">
+
+    <div class="tracking-heading">
+      <span class="section-label">SHIPMENT TRACKING</span>
+
+      <h2>ติดตามพัสดุของคุณ</h2>
+
+      <p>
+        กรอกหมายเลขพัสดุเพื่อตรวจสอบสถานะการจัดส่ง
+        ได้อย่างสะดวกและรวดเร็ว
+      </p>
+    </div>
+
+    <form class="tracking-form" (ngSubmit)="onSearch()">
+
+      <div class="input-wrapper">
+        <span class="tracking-icon">📦</span>
+
+        <input
+          type="text"
+          name="trackingNumber"
+          [(ngModel)]="trackingNumber"
+          placeholder="กรอกหมายเลขพัสดุ เช่น SP123456789TH"
+          autocomplete="off"
+        />
+      </div>
+
+      <button type="submit">
+        ค้นหาพัสดุ
+      </button>
+
+    </form>
+
+    @if (errorMessage) {
+      <p class="message error">{{ errorMessage }}</p>
+    }
+
+    @if (successMessage) {
+      <p class="message success">{{ successMessage }}</p>
+    }
+
+    <div class="tracking-hint">
+      <span>ⓘ</span>
+      ตรวจสอบหมายเลขพัสดุให้ถูกต้องก่อนค้นหา
+    </div>
+
+  </div>
+</section>

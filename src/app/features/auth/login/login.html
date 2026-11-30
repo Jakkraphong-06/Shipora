@@ -1,0 +1,84 @@
+
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="brand">
+      <h1>Shipora<span>.</span></h1>
+      <p>SMART ORDER & DELIVERY MANAGEMENT</p>
+    </div>
+
+    <div class="heading">
+      <h2>ยินดีต้อนรับ</h2>
+      <p>เข้าสู่ระบบเพื่อจัดการร้านค้าของคุณ</p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="email">อีเมล</label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="user@gmail.com"
+          autocomplete="email"
+        />
+
+        @if (
+          loginForm.controls.email.touched &&
+          loginForm.controls.email.hasError('required')
+        ) {
+          <small>กรุณากรอกอีเมล</small>
+        }
+
+        @if (
+          loginForm.controls.email.touched &&
+          loginForm.controls.email.hasError('email')
+        ) {
+          <small>รูปแบบอีเมลไม่ถูกต้อง</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">รหัสผ่าน</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="กรอกรหัสผ่าน"
+          autocomplete="current-password"
+        />
+
+        @if (
+          loginForm.controls.password.touched &&
+          loginForm.controls.password.hasError('required')
+        ) {
+          <small>กรุณากรอกรหัสผ่าน</small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        @if (isLoading) {
+          กำลังเข้าสู่ระบบ...
+        } @else {
+          เข้าสู่ระบบ
+        }
+      </button>
+
+    </form>
+
+    <div class="register-link">
+      ยังไม่มีบัญชี?
+      <a routerLink="/register">สมัครสมาชิก</a>
+    </div>
+
+  </div>
+</div>

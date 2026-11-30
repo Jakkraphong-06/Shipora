@@ -1,0 +1,58 @@
+:host {
+  display: block;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 45px;
+  padding: 0 13px;
+  color: #738198;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    color: #2869e8;
+    background: #f4f7fd;
+  }
+}
+
+.theme-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+
+  svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@media (max-width: 760px) {
+  .theme-toggle {
+    justify-content: center;
+    width: 44px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .theme-toggle > span:last-child {
+    display: none;
+  }
+}

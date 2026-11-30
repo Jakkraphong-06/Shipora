@@ -1,0 +1,544 @@
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <span>S</span>
+      </div>
+
+      <div class="brand-text">
+        <h2>Shipora<span>.</span></h2>
+        <p>SMART ORDER & DELIVERY</p>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav class="sidebar-nav">
+
+        <!-- OVERVIEW -->
+        <a
+          class="nav-item"
+          routerLink="/seller/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <span>Overview</span>
+        </a>
+
+        <!-- ORDERS -->
+        <a
+          class="nav-item"
+          routerLink="/seller/orders"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5.5h16v15H4z"/>
+              <path d="M8 5.5V3h8v2.5M8 10h8M8 14h5"/>
+            </svg>
+          </span>
+          <span>Orders</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">MANAGEMENT</p>
+      <nav class="sidebar-nav">
+        <a
+          class="nav-item"
+          routerLink="/seller/customers"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="8" r="3.5"/>
+              <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+              <path d="M16 5.5a3.5 3.5 0 0 1 0 6.8M18 14a5.5 5.5 0 0 1 3.5 5"/>
+            </svg>
+          </span>
+          <span>Customers</span>
+        </a>
+        <a
+          class="nav-item"
+          routerLink="/seller/shipments"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="m3 7 9-4 9 4-9 4-9-4Z"/>
+              <path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+              <path d="m7.5 5 9 4"/>
+            </svg>
+          </span>
+          <span>Shipments</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- PREFERENCES -->
+    <div class="sidebar-section settings-section">
+      <p class="sidebar-label">PREFERENCES</p>
+
+      <nav class="sidebar-nav">
+
+        <a
+          class="nav-item"
+          routerLink="/seller/shop-settings"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="18" x2="20" y2="18"/>
+              <circle cx="8" cy="6" r="2"/>
+              <circle cx="16" cy="12" r="2"/>
+              <circle cx="10" cy="18" r="2"/>
+            </svg>
+          </span>
+          <span>Store Settings</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- SIDEBAR BOTTOM -->
+    <div class="sidebar-bottom">
+
+      <div class="help-card">
+        <div class="help-icon">?</div>
+        <h4>Need help?</h4>
+        <p>We're here to help you manage your store.</p>
+        <span>Contact Support →</span>
+      </div>
+
+      <app-theme-toggle />
+
+      <div class="sidebar-divider"></div>
+
+      @if (user) {
+        <div class="sidebar-user">
+
+          <div class="avatar">
+            {{ userInitials }}
+          </div>
+
+          <div class="sidebar-user-info">
+            <strong>{{ user.name }}</strong>
+            <span>Store Owner</span>
+          </div>
+
+          <button
+            type="button"
+            class="logout-icon"
+            title="ออกจากระบบ"
+            aria-label="ออกจากระบบ"
+            (click)="onLogout()"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M10 17l5-5-5-5"/>
+              <path d="M15 12H3"/>
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+            </svg>
+          </button>
+
+        </div>
+      }
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+
+      <div class="header-left">
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <span class="breadcrumb-arrow">/</span>
+          <strong>Overview</strong>
+        </div>
+      </div>
+
+      <div class="header-right">
+
+        <div class="header-status">
+          <span class="status-dot"></span>
+          System Online
+        </div>
+
+        @if (user) {
+          <div class="header-avatar">
+            {{ userInitials }}
+          </div>
+        }
+
+      </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+      <!-- LOADING -->
+      @if (isLoading) {
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+          <p>กำลังโหลดข้อมูล Dashboard...</p>
+        </div>
+      }
+
+      <!-- ERROR -->
+      @if (errorMessage) {
+        <div class="error-message">
+          <span>!</span>
+          {{ errorMessage }}
+
+          <button type="button" (click)="loadUser()">
+            ลองอีกครั้ง
+          </button>
+        </div>
+      }
+
+      @if (user && !isLoading) {
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+          <div>
+            <p class="page-eyebrow">YOUR BUSINESS OVERVIEW</p>
+
+            <h1>
+              ยินดีต้อนรับกลับมา,
+              <span>{{ user.name }}</span>
+            </h1>
+
+            <p class="welcome-description">
+              จัดการร้านค้า คำสั่งซื้อ และการจัดส่งของคุณได้ในที่เดียว
+            </p>
+
+            <a class="create-shop-link" routerLink="/seller/create-shop">
+              <span aria-hidden="true">+</span>
+              สร้างร้านค้า
+            </a>
+          </div>
+
+          <div class="welcome-date">
+
+            <div class="date-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>SHIPORA WORKSPACE</strong>
+              <span>Seller Dashboard</span>
+            </div>
+
+          </div>
+
+        </section>
+
+        @if (statsErrorMessage) {
+          <div class="error-message" role="alert">
+            <span>!</span>
+            {{ statsErrorMessage }}
+            <button type="button" (click)="loadDashboardStats()">
+              ลองอีกครั้ง
+            </button>
+          </div>
+        }
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+          <!-- TOTAL ORDERS -->
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5.5h16v15H4z"/>
+                  <path d="M8 5.5V3h8v2.5M8 10h8M8 14h5"/>
+                </svg>
+              </div>
+
+              <span class="stat-period">ALL TIME</span>
+            </div>
+
+            <p class="stat-label">คำสั่งซื้อทั้งหมด</p>
+            <h2>{{ statsLoading || statsErrorMessage ? '—' : totalOrders.toLocaleString('th-TH') }}</h2>
+            <span class="stat-note">
+              {{ hasShop ? 'จำนวนคำสั่งซื้อทั้งหมด' : 'สร้างร้านค้าเพื่อเริ่มใช้งาน' }}
+            </span>
+
+          </article>
+
+          <!-- SHIPPING -->
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <div class="stat-icon purple">
+                <svg viewBox="0 0 24 24">
+                  <path d="m3 7 9-4 9 4-9 4-9-4Z"/>
+                  <path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+                </svg>
+              </div>
+
+              <span class="stat-period">DELIVERY</span>
+            </div>
+
+            <p class="stat-label">พัสดุที่กำลังจัดส่ง</p>
+            <h2>{{ statsLoading || statsErrorMessage ? '—' : activeShipments.toLocaleString('th-TH') }}</h2>
+            <span class="stat-note">
+              {{ hasShop ? 'รับพัสดุแล้วหรืออยู่ระหว่างนำส่ง' : 'สร้างร้านค้าเพื่อเริ่มใช้งาน' }}
+            </span>
+
+          </article>
+
+          <!-- PENDING -->
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <div class="stat-icon orange">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </div>
+
+              <span class="stat-period">PENDING</span>
+            </div>
+
+            <p class="stat-label">คำสั่งซื้อที่รอดำเนินการ</p>
+            <h2>{{ statsLoading || statsErrorMessage ? '—' : pendingOrders.toLocaleString('th-TH') }}</h2>
+            <span class="stat-note">
+              {{ hasShop ? 'คำสั่งซื้อสถานะ PENDING' : 'สร้างร้านค้าเพื่อเริ่มใช้งาน' }}
+            </span>
+
+          </article>
+
+          <!-- COMPLETED -->
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="m8 12 2.5 2.5L16 9"/>
+                </svg>
+              </div>
+
+              <span class="stat-period">COMPLETED</span>
+            </div>
+
+            <p class="stat-label">จัดส่งสำเร็จ</p>
+            <h2>{{ statsLoading || statsErrorMessage ? '—' : completedShipments.toLocaleString('th-TH') }}</h2>
+            <span class="stat-note">
+              {{ hasShop ? 'พัสดุที่จัดส่งสำเร็จแล้ว' : 'สร้างร้านค้าเพื่อเริ่มใช้งาน' }}
+            </span>
+
+          </article>
+
+        </section>
+
+        <!-- MAIN GRID -->
+        <section class="dashboard-grid">
+
+          <!-- RECENT ORDERS -->
+          <div class="content-card recent-orders">
+
+            <div class="card-header">
+
+              <div>
+                <h3>คำสั่งซื้อล่าสุด</h3>
+                <p>รายการคำสั่งซื้อจากร้านค้าของคุณ</p>
+              </div>
+
+              <a
+                class="create-shop-link view-orders-link"
+                routerLink="/seller/orders"
+                aria-label="ดูคำสั่งซื้อทั้งหมด"
+              >
+                ดูคำสั่งซื้อ →
+              </a>
+
+            </div>
+
+            @if (recentOrdersLoading) {
+              <div class="empty-state" role="status">
+                <p>กำลังโหลดรายการคำสั่งซื้อ...</p>
+              </div>
+            } @else if (recentOrdersErrorMessage) {
+              <div class="empty-state" role="alert">
+                <h4>โหลดคำสั่งซื้อไม่สำเร็จ</h4>
+                <p>{{ recentOrdersErrorMessage }}</p>
+                <button
+                  type="button"
+                  class="create-shop-link view-orders-link"
+                  (click)="loadDashboardStats()"
+                >
+                  ลองอีกครั้ง
+                </button>
+              </div>
+            } @else if (!hasShop) {
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 5.5h16v15H4z"/>
+                    <path d="M8 5.5V3h8v2.5M8 10h8M8 14h5"/>
+                  </svg>
+                </div>
+                <h4>ยังไม่มีร้านค้า</h4>
+                <p>สร้างร้านค้าเพื่อเริ่มจัดการคำสั่งซื้อ</p>
+                <a class="create-shop-link view-orders-link" routerLink="/seller/create-shop">
+                  สร้างร้านค้า
+                </a>
+              </div>
+            } @else if (recentOrders.length === 0) {
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 5.5h16v15H4z"/>
+                    <path d="M8 5.5V3h8v2.5M8 10h8M8 14h5"/>
+                  </svg>
+                </div>
+                <h4>ยังไม่มีคำสั่งซื้อ</h4>
+                <p>คำสั่งซื้อที่เพิ่มในร้านจะแสดงที่นี่</p>
+              </div>
+            } @else {
+              <div class="recent-order-list">
+                @for (order of recentOrders; track order.id) {
+                  <article class="detail-row recent-order-row">
+                    <div class="recent-order-main">
+                      <strong class="recent-order-number">
+                        {{ order.orderNumber }}
+                      </strong>
+                      <span class="recent-order-customer">
+                        {{ order.recipientName }}
+                      </span>
+                    </div>
+
+                    <div class="recent-order-details">
+                      <strong class="recent-order-total">
+                        ฿{{ formatCurrency(order.total) }}
+                      </strong>
+                      <span class="recent-order-status">
+                        {{ formatOrderStatus(order.status) }}
+                      </span>
+                    </div>
+                  </article>
+                }
+              </div>
+            }
+
+          </div>
+
+          <!-- ACCOUNT INFORMATION -->
+          <div class="content-card account-card">
+
+            <div class="card-header">
+
+              <div>
+                <h3>ข้อมูลบัญชี</h3>
+                <p>ข้อมูลผู้ใช้งานของคุณ</p>
+              </div>
+
+              <div class="account-status">
+                <span></span>
+                Active
+              </div>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="account-profile">
+
+              <div class="profile-avatar">
+                {{ userInitials }}
+              </div>
+
+              <div>
+                <h4>{{ user.name }}</h4>
+                <p>Store Owner</p>
+              </div>
+
+            </div>
+
+            <!-- ACCOUNT DETAILS -->
+            <div class="account-details">
+
+              <div class="detail-row">
+                <span>ชื่อผู้ใช้งาน</span>
+                <strong>{{ user.name }}</strong>
+              </div>
+
+              <div class="detail-row">
+                <span>อีเมล</span>
+                <strong>{{ user.email }}</strong>
+              </div>
+
+              <div class="detail-row">
+                <span>บัญชี</span>
+                <strong class="account-type">Seller Account</strong>
+              </div>
+
+              <div class="detail-row">
+                <span>User ID</span>
+                <strong class="user-id">{{ user.id }}</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- BOTTOM BANNER -->
+        <section class="bottom-banner">
+
+          <div class="banner-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="m3 7 9-4 9 4-9 4-9-4Z"/>
+              <path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+            </svg>
+          </div>
+
+          <div class="banner-text">
+            <h3>Everything your store needs, in one place.</h3>
+            <p>Shipora helps you manage orders and deliveries more efficiently.</p>
+          </div>
+
+          <div class="banner-decoration">SHIPORA.</div>
+
+        </section>
+
+      }
+
+    </div>
+
+  </main>
+
+</div>

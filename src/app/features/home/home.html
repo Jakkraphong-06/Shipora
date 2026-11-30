@@ -1,0 +1,54 @@
+
+<app-navbar />
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-layout">
+
+        <!-- Left: Hero Content -->
+        <div class="hero-content">
+          <span class="eyebrow">
+            SMART ORDER & DELIVERY MANAGEMENT
+          </span>
+
+          <h1>
+            จัดการทุกคำสั่งซื้อ<br />
+            ติดตามทุกการจัดส่ง<br />
+            <span>ได้ในที่เดียว</span>
+          </h1>
+
+          <p>
+            Shipora ช่วยให้ร้านค้าออนไลน์จัดการคำสั่งซื้อ
+            และติดตามสถานะพัสดุได้อย่างสะดวก รวดเร็ว
+            พร้อมให้ลูกค้าตรวจสอบการจัดส่งได้ง่าย ๆ
+          </p>
+
+          <div class="hero-actions">
+            <a routerLink="/register" class="primary-btn">
+              เริ่มต้นใช้งาน
+            </a>
+
+            <a href="#tracking" class="secondary-btn">
+              ติดตามพัสดุ
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="check">✓</span>
+            จัดการร้านค้าและการจัดส่งได้ในระบบเดียว
+          </div>
+        </div>
+
+        <!-- Right: Tracking Search -->
+        <div class="hero-tracking">
+          <app-tracking-search />
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <app-services />
+  <!-- Services Section -->
+</main>

@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum ShopRole {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum ShipmentStatus {
+  PENDING
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+// ==========================================
+// USER
+// บัญชีผู้ใช้งาน
+// ==========================================
+
+model User {
+  id            String    @id @default(cuid()) @db.VarChar(191)
+  name          String?   @db.VarChar(100)
+  email         String    @unique @db.VarChar(191)
+  passwordHash  String?   @db.VarChar(255)
+  image         String?   @db.Text
+  emailVerified DateTime? @db.DateTime(3)
+
+  shopMemberships ShopMember[]
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+}
+
+// ==========================================
+// SHOP
+// ร้านค้า
+// ==========================================
+
+model Shop {
+  id          String  @id @default(cuid()) @db.VarChar(191)
+  name        String  @db.VarChar(150)
+  slug        String  @unique @db.VarChar(191)
+  description String? @db.Text
+  phone       String? @db.VarChar(30)
+  email       String? @db.VarChar(191)
+  address     String? @db.Text
+
+  members   ShopMember[]
+  customers Customer[]
+  orders    Order[]
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+}
+
+// ==========================================
+// SHOP MEMBER
+// สมาชิกและบทบาทในร้านค้า
+// ==========================================
+
+model ShopMember {
+  id     String   @id @default(cuid()) @db.VarChar(191)
+  userId String   @db.VarChar(191)
+  shopId String   @db.VarChar(191)
+  role   ShopRole @default(STAFF)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  joinedAt DateTime @default(now()) @db.DateTime(3)
+
+  @@unique([userId, shopId])
+  @@index([shopId])
+}
+
+// ==========================================
+// CUSTOMER
+// ลูกค้าของแต่ละร้าน
+// ==========================================
+
+model Customer {
+  id      String  @id @default(cuid()) @db.VarChar(191)
+  shopId  String  @db.VarChar(191)
+  name    String  @db.VarChar(150)
+  phone   String? @db.VarChar(30)
+  email   String? @db.VarChar(191)
+  address String? @db.Text
+  note    String? @db.Text
+
+  shop   Shop    @relation(fields: [shopId], references: [id], onDelete: Restrict)
+  orders Order[]
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+
+  @@index([shopId])
+  @@index([shopId, phone])
+}
+
+// ==========================================
+// ORDER
+// คำสั่งซื้อ
+// ==========================================
+
+model Order {
+  id            String        @id @default(cuid()) @db.VarChar(191)
+  shopId        String        @db.VarChar(191)
+  customerId    String?       @db.VarChar(191)
+  orderNumber   String        @db.VarChar(100)
+  status        OrderStatus   @default(PENDING)
+  paymentStatus PaymentStatus @default(UNPAID)
+
+  // ข้อมูลผู้รับ ณ เวลาที่สร้างคำสั่งซื้อ
+  recipientName   String @db.VarChar(150)
+  recipientPhone  String @db.VarChar(30)
+  shippingAddress String @db.Text
+
+  subtotal    Decimal @default(0) @db.Decimal(12, 2)
+  shippingFee Decimal @default(0) @db.Decimal(12, 2)
+  discount    Decimal @default(0) @db.Decimal(12, 2)
+  total       Decimal @default(0) @db.Decimal(12, 2)
+
+  note   String? @db.Text
+  source String? @db.VarChar(50)
+
+  shop     Shop      @relation(fields: [shopId], references: [id], onDelete: Restrict)
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  items     OrderItem[]
+  shipments Shipment[]
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+
+  @@unique([shopId, orderNumber])
+  @@index([shopId, status])
+  @@index([shopId, createdAt])
+  @@index([customerId])
+}
+
+// ==========================================
+// ORDER ITEM
+// รายการสินค้าในคำสั่งซื้อ
+// ==========================================
+
+model OrderItem {
+  id          String  @id @default(cuid()) @db.VarChar(191)
+  orderId     String  @db.VarChar(191)
+  productName String  @db.VarChar(200)
+  sku         String? @db.VarChar(100)
+  quantity    Int
+  unitPrice   Decimal @db.Decimal(12, 2)
+  lineTotal   Decimal @db.Decimal(12, 2)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+
+  @@index([orderId])
+}
+
+// ==========================================
+// SHIPMENT
+// ข้อมูลการจัดส่ง
+// ==========================================
+
+model Shipment {
+  id             String         @id @default(cuid()) @db.VarChar(191)
+  orderId        String         @db.VarChar(191)
+  carrier        String         @db.VarChar(100)
+  trackingNumber String         @db.VarChar(150)
+  status         ShipmentStatus @default(PENDING)
+
+  shippedAt   DateTime? @db.DateTime(3)
+  deliveredAt DateTime? @db.DateTime(3)
+
+  order          Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  trackingEvents TrackingEvent[]
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+
+  @@unique([carrier, trackingNumber])
+  @@index([orderId])
+  @@index([trackingNumber])
+}
+
+// ==========================================
+// TRACKING EVENT
+// ประวัติสถานะพัสดุ
+// ==========================================
+
+model TrackingEvent {
+  id          String         @id @default(cuid()) @db.VarChar(191)
+  shipmentId  String         @db.VarChar(191)
+  status      ShipmentStatus
+  description String?        @db.Text
+  location    String?        @db.VarChar(255)
+  eventAt     DateTime       @db.DateTime(3)
+
+  shipment Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.DateTime(3)
+
+  @@index([shipmentId, eventAt])
+}
